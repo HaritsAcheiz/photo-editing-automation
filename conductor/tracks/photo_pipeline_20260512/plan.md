@@ -4,9 +4,9 @@
 - [x] Task: Project Scaffolding (494fe99)
     - [x] Initialize Python environment (venv, requirements.txt)
     - [x] Set up basic project structure (app/, tests/, config/)
-- [ ] Task: Dropbox API Foundation
-    - [ ] Implement Dropbox client with authentication (OAuth2)
-    - [ ] Write tests for folder listing and file download
+- [x] Task: Dropbox API Foundation (6787c3e)
+    - [x] Implement Dropbox client with authentication (OAuth2)
+    - [x] Write tests for folder listing and file download
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Environment & Integration Setup' (Protocol in workflow.md)
 
 ## Phase 2: Core Processing Engine
