@@ -13,9 +13,9 @@
 - [x] Task: Raw Processing Wrapper (f2f6691)
     - [x] Write tests for darktable-cli integration
     - [x] Implement wrapper to apply XMP to ARW and export JPEG
-- [ ] Task: Client Preset Mapping
-    - [ ] Implement YAML-based configuration for client-to-preset mapping
-    - [ ] Write unit tests for mapping resolution
+- [x] Task: Client Preset Mapping (0a69319)
+    - [x] Implement YAML-based configuration for client-to-preset mapping
+    - [x] Write unit tests for mapping resolution
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Core Processing Engine' (Protocol in workflow.md)
 
 ## Phase 3: Automation & Lifecycle
