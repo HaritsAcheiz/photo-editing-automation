@@ -1,0 +1,8 @@
+dropbox
+celery
+redis
+pyyaml
+rawpy
+pillow
+pytest
+pytest-cov

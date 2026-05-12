@@ -1,7 +1,7 @@
 # Implementation Plan - Core Automated RAW-to-JPEG Pipeline
 
 ## Phase 1: Environment & Integration Setup
-- [ ] Task: Project Scaffolding
+- [~] Task: Project Scaffolding
     - [ ] Initialize Python environment (venv, requirements.txt)
     - [ ] Set up basic project structure (app/, tests/, config/)
 - [ ] Task: Dropbox API Foundation
