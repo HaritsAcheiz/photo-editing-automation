@@ -1,0 +1,34 @@
+# Implementation Plan - Core Automated RAW-to-JPEG Pipeline
+
+## Phase 1: Environment & Integration Setup
+- [ ] Task: Project Scaffolding
+    - [ ] Initialize Python environment (venv, requirements.txt)
+    - [ ] Set up basic project structure (app/, tests/, config/)
+- [ ] Task: Dropbox API Foundation
+    - [ ] Implement Dropbox client with authentication (OAuth2)
+    - [ ] Write tests for folder listing and file download
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Environment & Integration Setup' (Protocol in workflow.md)
+
+## Phase 2: Core Processing Engine
+- [ ] Task: Raw Processing Wrapper
+    - [ ] Write tests for darktable-cli integration
+    - [ ] Implement wrapper to apply XMP to ARW and export JPEG
+- [ ] Task: Client Preset Mapping
+    - [ ] Implement YAML-based configuration for client-to-preset mapping
+    - [ ] Write unit tests for mapping resolution
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Core Processing Engine' (Protocol in workflow.md)
+
+## Phase 3: Automation & Lifecycle
+- [ ] Task: Celery Task Orchestration
+    - [ ] Set up Celery worker and Redis broker
+    - [ ] Implement the core processing task as a background job
+- [ ] Task: File Lifecycle Management
+    - [ ] Implement JPEG upload and ARW archival logic
+    - [ ] Write integration tests for the full lifecycle
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Automation & Lifecycle' (Protocol in workflow.md)
+
+## Phase 4: Final Polishing & Robustness
+- [ ] Task: Basic Logging & Error Handling
+    - [ ] Implement retry logic for Dropbox API calls
+    - [ ] Set up basic logging and 'Quarantine' folder for failures
+- [ ] Task: Conductor - User Manual Verification 'Phase 4: Final Polishing & Robustness' (Protocol in workflow.md)
