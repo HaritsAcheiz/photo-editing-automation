@@ -25,7 +25,7 @@
 - [x] Task: File Lifecycle Management (396a09c)
     - [x] Implement JPEG upload and ARW archival logic
     - [x] Write integration tests for the full lifecycle
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Automation & Lifecycle' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 3: Automation & Lifecycle' (Protocol in workflow.md)
 
 ## Phase 4: Final Polishing & Robustness
 - [ ] Task: Basic Logging & Error Handling
