@@ -19,9 +19,9 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Core Processing Engine' (Protocol in workflow.md)
 
 ## Phase 3: Automation & Lifecycle
-- [ ] Task: Celery Task Orchestration
-    - [ ] Set up Celery worker and Redis broker
-    - [ ] Implement the core processing task as a background job
+- [x] Task: Celery Task Orchestration (1be34d9)
+    - [x] Set up Celery worker and Redis broker
+    - [x] Implement the core processing task as a background job
 - [ ] Task: File Lifecycle Management
     - [ ] Implement JPEG upload and ARW archival logic
     - [ ] Write integration tests for the full lifecycle
