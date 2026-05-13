@@ -22,9 +22,9 @@
 - [x] Task: Celery Task Orchestration (1be34d9)
     - [x] Set up Celery worker and Redis broker
     - [x] Implement the core processing task as a background job
-- [ ] Task: File Lifecycle Management
-    - [ ] Implement JPEG upload and ARW archival logic
-    - [ ] Write integration tests for the full lifecycle
+- [x] Task: File Lifecycle Management (396a09c)
+    - [x] Implement JPEG upload and ARW archival logic
+    - [x] Write integration tests for the full lifecycle
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Automation & Lifecycle' (Protocol in workflow.md)
 
 ## Phase 4: Final Polishing & Robustness
