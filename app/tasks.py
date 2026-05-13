@@ -40,4 +40,17 @@ def process_photo_task(client_id: str, raw_path: str, access_token: str, config_
         # For the sake of this task, we mock/assume it exists where pm says
         processor.process_raw(local_raw, xmp_path, local_out)
         
+        # Upload JPEG
+        filename = os.path.basename(raw_path)
+        base_name = os.path.splitext(filename)[0]
+        out_path = f"/Out/{base_name}.jpeg"
+        
+        with open(local_out, "rb") as f:
+            jpeg_content = f.read()
+            dbx.upload_file(jpeg_content, out_path)
+            
+        # Archive ARW
+        archive_path = f"/Archive/{filename}"
+        dbx.move_file(raw_path, archive_path)
+        
         return True
