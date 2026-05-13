@@ -18,7 +18,7 @@
     - [x] Write unit tests for mapping resolution
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Core Processing Engine' (Protocol in workflow.md)
 
-## Phase 3: Automation & Lifecycle
+## Phase 3: Automation & Lifecycle [checkpoint: 09b44f5]
 - [x] Task: Celery Task Orchestration (1be34d9)
     - [x] Set up Celery worker and Redis broker
     - [x] Implement the core processing task as a background job
