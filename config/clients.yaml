@@ -1,0 +1,4 @@
+clients:
+  client_a:
+    preset: "presets/automotive_standard.xmp"
+    output_folder: "/Out"
