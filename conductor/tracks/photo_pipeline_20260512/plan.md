@@ -27,7 +27,7 @@
     - [x] Write integration tests for the full lifecycle
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Automation & Lifecycle' (Protocol in workflow.md)
 
-## Phase 4: Final Polishing & Robustness
+## Phase 4: Final Polishing & Robustness [checkpoint: 72992b8]
 - [x] Task: Basic Logging & Error Handling (d0d5c21)
     - [x] Implement retry logic for Dropbox API calls
     - [x] Set up basic logging and 'Quarantine' folder for failures
