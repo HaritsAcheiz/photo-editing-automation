@@ -9,14 +9,14 @@
     - [x] Write tests for folder listing and file download
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Environment & Integration Setup' (Protocol in workflow.md)
 
-## Phase 2: Core Processing Engine
+## Phase 2: Core Processing Engine [checkpoint: cc596aa]
 - [x] Task: Raw Processing Wrapper (f2f6691)
     - [x] Write tests for darktable-cli integration
     - [x] Implement wrapper to apply XMP to ARW and export JPEG
 - [x] Task: Client Preset Mapping (0a69319)
     - [x] Implement YAML-based configuration for client-to-preset mapping
     - [x] Write unit tests for mapping resolution
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Core Processing Engine' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Core Processing Engine' (Protocol in workflow.md)
 
 ## Phase 3: Automation & Lifecycle
 - [ ] Task: Celery Task Orchestration
