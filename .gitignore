@@ -1,0 +1,30 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+env/
+venv/
+ENV/
+
+# Secrets
+.env
+
+# Testing / Coverage
+.coverage
+.pytest_cache/
+htmlcov/
+
+# Project specific
+.python-version
+*.ARW
+*.jpeg
+*.jpg
+*.xmp
+!presets/*.xmp
+
+# OS files
+.DS_Store
+Thumbs.db
