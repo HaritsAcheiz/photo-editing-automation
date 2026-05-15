@@ -1,16 +1,17 @@
-# Automotive Photo Automation Pipeline
+# Photo Automation Pipeline
 
-A fully autonomous, 24/7 cloud-ready pipeline for processing automotive dealership photos at scale (28,000+ files/month). This system eliminates manual photo editing by automatically applying client-specific XMP presets to Sony ARW RAW files and managing the end-to-end file lifecycle.
+A fully autonomous, 24/7 cloud-ready pipeline for processing RAW photos at scale (28,000+ files/month). This system eliminates manual photo editing by automatically applying client-specific XMP presets to Sony ARW RAW files and managing the end-to-end file lifecycle.
 
 ## 🚀 Key Features
 
 - **Zero Human Involvement:** Fully automated from Dropbox upload to JPEG delivery.
-- **Intelligent Preset Mapping:** Dynamically resolves XMP presets based on client/folder configuration.
+- **Intelligent Preset Mapping:** Dynamically resolves XMP presets based on client/folder configuration (e.g., Automotive, Landscapes).
+- **Sidecar Workflow:** Improved compatibility with `darktable-cli` (5.0+) using automated XMP sidecar placement.
 - **High-Performance Orchestration:** Powered by **Celery & Redis** for parallel processing and reliable task management.
 - **Automated Lifecycle:** 
   - Downloads RAW files from Dropbox.
   - Processes ARW -> JPEG using `darktable-cli`.
-  - Uploads finished JPEGs to `/Out` folders.
+  - Uploads finished JPEGs to designated client `/Out` folders.
   - Archives original RAWs to `/Archive` folders.
 - **Robustness & Error Handling:** 
   - **Exponential Backoff:** Automatic retries for Dropbox API transient failures.
@@ -55,6 +56,9 @@ clients:
   client_a:
     preset: "presets/automotive_standard.xmp"
     output_folder: "/Out"
+  landscape_client:
+    preset: "presets/natural_landscape.xmp"
+    output_folder: "/Landscape_Out"
 ```
 
 ### 3. Add XMP Presets
@@ -87,8 +91,8 @@ from app.tasks import process_photo_task
 
 # Configuration
 ACCESS_TOKEN = "YOUR_DROPBOX_TOKEN"
-CLIENT_ID = "client_a"
-RAW_FILE_PATH = "/In/car_photo_01.ARW" # Path inside your Dropbox
+CLIENT_ID = "landscape_client"
+RAW_FILE_PATH = "/In/DSC00091.ARW" # Path inside your Dropbox
 
 # Submit the task
 process_photo_task.delay(
@@ -103,7 +107,7 @@ print("Task submitted to the pipeline!")
 ### Monitoring Progress
 1. **Logs:** Watch the Celery worker terminal. It will log every step (Download -> Process -> Upload -> Archive).
 2. **Dropbox:** 
-   - Check the `/Out/` folder for your processed JPEG.
+   - Check the client's output folder (e.g., `/Landscape_Out/`) for your processed JPEG.
    - Check the `/Archive/` folder to see the original RAW file move there after success.
    - If something goes wrong, check the `/Quarantine/` folder.
 
@@ -112,9 +116,9 @@ print("Task submitted to the pipeline!")
 ## 📂 Project Structure
 
 - `app/`: Core application logic.
-  - `tasks.py`: Celery task definitions.
+  - `tasks.py`: Celery task definitions (handles sidecar XMP logic).
   - `services/`: External integrations (Dropbox, RawProcessor).
   - `core/`: Business logic (PresetManager).
-- `config/`: Configuration files.
+- `config/`: Configuration files (YAML client mappings).
 - `presets/`: XMP color preset storage.
 - `tests/`: Automated test suite.

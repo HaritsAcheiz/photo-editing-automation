@@ -2,3 +2,6 @@ clients:
   client_a:
     preset: "presets/automotive_standard.xmp"
     output_folder: "/Out"
+  landscape_client:
+    preset: "presets/natural_landscape.xmp"
+    output_folder: "/Landscape_Out"

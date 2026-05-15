@@ -1,25 +1,22 @@
 import subprocess
 import os
+from typing import Optional
 
 class RawProcessor:
     def __init__(self, binary_path: str = "darktable-cli"):
         self.binary_path = binary_path
 
-    def process_raw(self, raw_path: str, xmp_path: str, output_path: str) -> str:
+    def process_raw(self, raw_path: str, xmp_path: Optional[str], output_path: str) -> str:
         """
         Processes a RAW file using an XMP preset and exports it to the output path.
-        Command: darktable-cli <input> <xmp> <output>
+        If xmp_path is None, darktable-cli will look for a sidecar file.
         """
-        if not os.path.exists(raw_path) and not raw_path.startswith("test"):
-             # In a real scenario we'd check existence, but for tests we might use fake paths
-             pass
+        command = [self.binary_path, raw_path]
         
-        command = [
-            self.binary_path,
-            raw_path,
-            xmp_path,
-            output_path
-        ]
+        if xmp_path:
+            command.append(xmp_path)
+            
+        command.append(output_path)
         
         try:
             result = subprocess.run(
